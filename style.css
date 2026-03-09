@@ -1,0 +1,148 @@
+:root {
+    --bg-color: #121212;
+    --grid-color: rgba(255, 255, 255, 0.03);
+    --text-color: #E0E0E0;
+    --accent-color: #4CAF50;
+    --card-bg: #1E1E1E;
+    --danger-color: #ff5252;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), 
+                      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    font-family: 'Cairo', sans-serif; /* Applied Arabic-friendly font */
+}
+
+.app-container { max-width: 950px; margin: 0 auto; padding: 40px 20px; }
+header { text-align: center; margin-bottom: 50px; }
+
+.title-border {
+    display: inline-block;
+    padding: 5px 30px;
+    border: 2px solid var(--accent-color);
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+/* Side-by-side Input Container */
+.input-row {
+    display: flex;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    align-items: flex-end;
+}
+
+/* Floating Label Logic */
+.input-group {
+    position: relative;
+    flex: 2;
+}
+
+.small-group { flex: 1.2; }
+
+.input-group input {
+    width: 100%;
+    padding: 12px 5px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #444;
+    color: white;
+    font-size: 1.1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group label {
+    position: absolute;
+    top: 12px;
+    left: 5px;
+    color: #888;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* When input is focused or has text, move label up */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top: -15px;
+    font-size: 0.85rem;
+    color: var(--accent-color);
+}
+
+.input-group input:focus {
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* Button with Border */
+#addBtn {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    height: 45px;
+    transition: all 0.3s;
+}
+
+#addBtn:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* Grid & Card Animations */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.note-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    position: relative;
+    border-left: 5px solid var(--accent-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Card scale animation */
+    direction: rtl; /* Sets right-to-left for Arabic */
+    text-align: right;
+}
+
+.note-card:hover {
+    transform: scale(1.08); /* Card gets bigger on hover */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    z-index: 10;
+}
+
+.note-card h3 { 
+    margin: 0 0 10px 0; 
+    color: var(--accent-color); 
+    font-size: 1.5rem;
+    direction: ltr; /* English word stays left-to-right */
+    text-align: left;
+}
+
+.note-card p { 
+    margin: 0; 
+    font-size: 1.3rem; /* Bigger font for Arabic meaning */
+    color: #fff;
+}
+
+.delete-icon {
+    position: absolute;
+    top: 15px;
+    left: 15px; /* Moved to left because card is RTL */
+    color: var(--danger-color);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.note-card:hover .delete-icon { opacity: 1; }
